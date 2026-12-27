@@ -1,0 +1,20 @@
+{
+  "name": "Cheesyroll",
+  "short_name": "Cheesyroll",
+  "description": "3D-Geschicklichkeitsspiel: Rolle mit der Maus auf dem Käseball über den Wolken bis ins Ziel.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0c1728",
+  "theme_color": "#0c1728",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512-maske.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
