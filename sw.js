@@ -1,6 +1,6 @@
 /* Speichert das Spiel auf dem Gerät: startet schnell und läuft auch ohne Internet.
    __VERSION__ und __DATEIEN__ setzt build-seite.mjs ein, dadurch bekommt jeder die neue Fassung beim nächsten Öffnen. */
-const CACHE = 'cheesyroll-0173bc1e4a', FILES = ["./","style.css?v=0173bc1e4a","heim.js?v=0173bc1e4a","cheesyroll.js?v=0173bc1e4a","manifest.webmanifest","icon-180.png","icon-512.png"];
+const CACHE = 'cheesyroll-5f7cf809f2', FILES = ["./","style.css?v=5f7cf809f2","heim.js?v=5f7cf809f2","cheesyroll.js?v=5f7cf809f2","manifest.webmanifest","icon-180.png","icon-512.png"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
