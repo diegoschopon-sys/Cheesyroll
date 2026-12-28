@@ -22,9 +22,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cheesyroll">
 <meta name="theme-color" content="#10233f">
-<link rel="stylesheet" href="style.css?v=32f37783d5">
-<script src="heim.js?v=32f37783d5" defer></script>
-<script src="cheesyroll.js?v=32f37783d5" defer></script>
+<link rel="stylesheet" href="style.css?v=1fa0ddeb18">
+<script src="heim.js?v=1fa0ddeb18" defer></script>
+<script src="cheesyroll.js?v=1fa0ddeb18" defer></script>
 </head>
 <body data-screen="menu">
 
@@ -52,6 +52,8 @@
     <button class="icon" data-sound type="button"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="wave" d="M15.5 8.2v7.6a4.6 4.6 0 0 0 0-7.6zm0-4.4v2.3a6.6 6.6 0 0 1 0 11.8v2.3a8.8 8.8 0 0 0 0-16.4z"/><path class="cross" d="m16 9 1.5-1.5L20 10l2.5-2.5L24 9l-2.5 2.5L24 14l-1.5 1.5L20 13l-2.5 2.5L16 14l2.5-2.5z"/></svg></button>
   </header>
   <span id="hud-time" aria-hidden="true"></span>
+  <span id="hud-jumps" hidden></span>
+  <ul class="tasks" id="goals" aria-label="Challenges" hidden></ul>
   <div id="chase-bar" hidden><div id="mirror" aria-hidden="true"></div><span>Vorsprung</span><i><b id="chase-gap"></b></i></div>
   <p id="hint" hidden></p>
   <p id="toast" role="status" hidden></p>
@@ -67,10 +69,12 @@
     <div class="menu-side">
       <button class="btn main" id="btn-play" type="button">Spielen</button>
       <div class="row">
-        <button class="btn" id="btn-levels" type="button">Level-Auswahl</button>
+        <button class="btn" id="btn-levels" type="button">Level</button>
+        <button class="btn" id="btn-shop" type="button"></button>
         <button class="icon" data-sound type="button"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="wave" d="M15.5 8.2v7.6a4.6 4.6 0 0 0 0-7.6zm0-4.4v2.3a6.6 6.6 0 0 1 0 11.8v2.3a8.8 8.8 0 0 0 0-16.4z"/><path class="cross" d="m16 9 1.5-1.5L20 10l2.5-2.5L24 9l-2.5 2.5L24 14l-1.5 1.5L20 13l-2.5 2.5L16 14l2.5-2.5z"/></svg></button>
         <button class="icon" data-full type="button" aria-label="Vollbild" hidden><svg viewBox="0 0 24 24"><path d="M3 9V3h6v2.6H5.6V9zM15 3h6v6h-2.6V5.6H15zM3 15h2.6v3.4H9V21H3zM18.4 15H21v6h-6v-2.6h3.4z"/></svg></button>
       </div>
+      <button class="daily" id="btn-daily" type="button"></button>
       <div class="card">
         <p class="card-top"><span id="skin-name"></span><span><span id="loot-name"></span> <b id="menu-crumbs"></b></span></p>
         <div id="skins"></div>
@@ -99,12 +103,26 @@
   <section class="screen" id="vault" hidden>
     <div class="levels-head">
       <button class="icon" id="btn-vault-back" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 3 6 12l9 9 2.5-2.5L11 12l6.5-6.5z"/></svg></button>
-      <h2>Käsekammer</h2>
+      <h2 id="vault-title"></h2>
     </div>
-    <p class="vault-lead">Diese Bälle kannst du dir nur erspielen.</p>
+    <p class="vault-lead">Diese Kugeln gibt es in keinem Shop, du kannst sie dir nur erspielen.</p>
     <div id="vault-list"></div>
-    <h3 class="vault-sub">Wo liegen die Federn?</h3>
+    <h3 class="vault-sub" id="vault-sub"></h3>
     <ul id="vault-clues"></ul>
+  </section>
+
+  <!-- Shop: links die Anprobe, rechts die Regale -->
+  <section class="screen" id="shop" hidden>
+    <div class="levels-head">
+      <button class="icon" id="btn-shop-back" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 3 6 12l9 9 2.5-2.5L11 12l6.5-6.5z"/></svg></button>
+      <h2>Shop</h2>
+      <span class="purse" id="shop-purse" role="img"></span>
+    </div>
+    <div id="shop-view" aria-hidden="true"></div>
+    <div class="shop-side">
+      <div id="shop-tabs" role="group" aria-label="Regal wählen"></div>
+      <div id="shop-list"></div>
+    </div>
   </section>
 
   <!-- Geschichte vor dem Level -->
@@ -127,6 +145,7 @@
       <button class="btn" id="btn-pause-levels" type="button">Level-Auswahl</button>
       <button class="btn" id="btn-pause-menu" type="button">Startbildschirm</button>
       </div>
+      <ul class="tasks" id="pause-tasks" aria-label="Challenges"></ul>
       <div class="row">
         <button class="btn" id="btn-music" type="button"></button>
         <button class="btn" id="btn-ghost" type="button"></button>
@@ -156,6 +175,8 @@
         <p class="wheel" id="complete-cheese" hidden></p>
       </div>
       <div class="col">
+        <ul class="tasks" id="complete-tasks" aria-label="Challenges"></ul>
+        <button id="btn-complete-shop" type="button"><span id="complete-coins"></span></button>
         <button class="btn main" id="btn-next" type="button">Nächstes Level</button>
         <div class="row">
           <button class="btn" id="btn-again" type="button">Nochmal</button>
@@ -185,13 +206,37 @@
   <!-- Neuer exklusiver Ball -->
   <section class="screen shade" id="prize" role="dialog" aria-modal="true" aria-labelledby="prize-name" hidden>
     <div class="panel">
-      <p>Exklusiver Käseball verdient</p>
+      <p id="prize-kind"></p>
       <img id="prize-ball" alt="">
       <h2 id="prize-name"></h2>
       <p id="prize-gift"></p>
       <div class="choices">
         <button class="btn main" id="prize-yes" type="button">Gleich anlegen</button>
         <button class="btn" id="prize-no" type="button">Später</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seite aus Opas Tagebuch -->
+  <section class="screen shade" id="page" role="dialog" aria-modal="true" aria-labelledby="page-title" hidden>
+    <div class="paper">
+      <p id="page-nr"></p>
+      <h2 id="page-title"></h2>
+      <div id="page-art"></div>
+      <p id="page-text"></p>
+      <button class="btn main" id="page-close" type="button">Zuklappen</button>
+    </div>
+  </section>
+
+  <!-- Gutschrift beim ersten Start mit Münzen -->
+  <section class="screen shade" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <div class="panel">
+      <h2 id="welcome-title"></h2>
+      <p id="welcome-sum"></p>
+      <p>So viel hast du mit deinen bisherigen Läufen schon verdient. In jedem Level warten drei Challenges, dazu jeden Tag eine neue.</p>
+      <div class="choices">
+        <button class="btn main" id="btn-welcome-shop" type="button">Zum Shop</button>
+        <button class="btn" id="btn-welcome" type="button">Später</button>
       </div>
     </div>
   </section>

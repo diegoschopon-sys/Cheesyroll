@@ -407,6 +407,90 @@ button.soon { width: 100%; font: 500 16px var(--font); color: var(--text); }
 [data-world="2"] .level .name { font-size: 14.5px; }
 [hidden] { display: none !important; }
 
+/* Münzen, Challenges und Shop */
+.coin { flex: none; width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+#btn-shop { display: flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 10px; white-space: nowrap; }
+#btn-shop b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.row #btn-levels { flex: .7; padding-inline: 8px; }
+.daily { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13, 24, 42, .66); font-size: 14.5px; line-height: 1.2; text-align: left; }
+.daily span { flex: 1; }
+.daily b { color: var(--amber); font-weight: 650; }
+.daily:disabled { cursor: default; color: var(--soft); }
+.tasks { display: grid; gap: 5px; width: 100%; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.2; text-align: left; }
+.tasks li { display: flex; align-items: center; gap: 7px; }
+.tasks li > span { flex: 1; }
+.tasks li > b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tasks li > i { flex: none; width: 15px; height: 15px; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 50%; }
+.tasks .done > i { border-color: #8ff0c8; background: #8ff0c8 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.7l4.5-5" fill="none" stroke="%230c1728" stroke-width="2"/></svg>') center / 11px no-repeat; }
+.tasks .done:not(.fresh) { color: var(--soft); }
+.tasks .done:not(.fresh) > :is(b, svg) { opacity: .45; }
+.tasks .fresh > b, .tasks .day > span { color: var(--amber); }
+#goals { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 80px); left: max(12px, env(safe-area-inset-left)); width: auto; padding: 9px 12px; border-radius: 12px; background: rgba(13, 24, 42, .66); font-size: 14px; pointer-events: none; animation: tip .3s; }
+#hud-jumps { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 52px); left: calc(max(14px, env(safe-area-inset-left)) + 66px); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(8, 20, 44, .8); pointer-events: none; }
+#hud-jumps.over { color: #ffb3a8; }
+body:not([data-screen="play"]) #hud-jumps { display: none; }
+#btn-complete-shop { min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 16px; }
+#btn-complete-shop b { color: var(--text); font-weight: 650; }
+.pips { display: flex; grid-column: 1 / 3; gap: 4px; }
+.pips i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .2); }
+.pips i.got { background: #8ff0c8; }
+.level:disabled .pips { visibility: hidden; }
+
+#shop { display: flex; flex-direction: column; align-items: center; gap: 10px; overflow: hidden; }
+#shop-view { flex: 1 1 34%; width: 100%; min-height: 0; }
+.purse { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13, 24, 42, .72); font-size: 19px; font-variant-numeric: tabular-nums; }
+.purse b { font-weight: 650; }
+.shop-side { display: flex; flex: 0 1 56%; flex-direction: column; gap: 10px; width: min(100%, 560px); min-height: 0; }
+#shop-tabs { display: flex; flex: none; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: rgba(13, 24, 42, .72); }
+#shop-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: none; font-weight: 500; }
+#shop-tabs button[aria-pressed="true"] { background: var(--amber); color: #1c1305; font-weight: 650; }
+#shop-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.ware { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1.5px solid var(--line); border-radius: 14px; background: rgba(13, 24, 42, .82); }
+.ware.picked { border-color: #fff; }
+.ware.worn { border-color: var(--amber); }
+.ware .show { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 500; line-height: 1.15; }
+.ware img, .ware .dots, .ware .swatch { height: 72px; }
+.ware .swatch { width: 56px; height: 56px; margin: 8px; border-radius: 50%; box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .3); }
+.ware .dots { display: flex; align-items: center; gap: 4px; }
+.ware .dots b { width: 12px; height: 12px; border-radius: 50%; }
+.ware .dots b:nth-child(1) { width: 5px; height: 5px; } .ware .dots b:nth-child(2) { width: 7px; height: 7px; } .ware .dots b:nth-child(3) { width: 9px; height: 9px; }
+.ware .dots b:nth-child(n+6) { width: 16px; height: 16px; }
+.ware .btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 8px; font-size: 16px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ware .btn:disabled { cursor: default; color: var(--soft); }
+@media (min-width: 700px) and (orientation: landscape) {
+  #shop { display: grid; grid-template: auto 1fr / 1fr minmax(340px, 48%); gap: 10px 16px; }
+  #shop .levels-head { width: 100%; }
+  #shop-view { width: 100%; height: 100%; }
+  .shop-side { grid-area: 1 / 2 / 3 / 3; width: 100%; height: 100%; }
+}
+@media (min-width: 900px) { #shop-list { grid-template-columns: repeat(3, 1fr); } }
+
+/* Opas Tagebuch und Gutschrift */
+#page, #welcome { z-index: 6; }
+.paper { width: min(100%, 420px); padding: 20px 22px; border-radius: 6px; background: linear-gradient(100deg, #e9d7aa, #f7ebc9 12%, #f3e3ba 80%, #dcc793); box-shadow: 0 14px 40px rgba(0, 0, 0, .55); color: #3b2612; text-align: center; }
+.paper p { margin: 0; font-size: 16px; line-height: 1.45; text-align: left; }
+.paper #page-nr { font-size: 14px; text-align: center; opacity: .8; }
+.paper svg { display: block; width: 100%; max-height: 34vh; margin: 6px 0 10px; fill: none; stroke: #3b2612; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.paper .thin { stroke-width: 1; opacity: .7; }
+.paper .solid { fill: #3b2612; }
+.paper .lit { fill: #ffc23a; stroke: none; }
+.paper .btn { margin-top: 14px; }
+#vault-clues li span { flex: 1; }
+#welcome-sum { display: flex; align-items: center; gap: 8px; color: var(--amber); font-size: 40px; font-weight: 700; line-height: 1; }
+@media (max-height: 440px) and (orientation: landscape) {
+  .paper { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; width: min(100%, 680px); padding: 14px 20px; }
+  .paper #page-art { grid-area: 1 / 1 / 5 / 2; align-self: center; }
+  .paper svg { max-height: none; }
+  .paper .btn { margin-top: 8px; }
+  .tasks { font-size: 14px; gap: 3px; }
+  .daily { min-height: 40px; padding-block: 3px; }
+  .menu-side .card { padding-bottom: 0; }
+  #btn-complete-shop { min-height: 32px; font-size: 15px; }
+}
+@media (orientation: portrait) { #goals { top: calc(max(10px, env(safe-area-inset-top)) + 166px); } }
+/* Fünf Kacheln je Zeile am Handy: neben Nummer, Medaille und Seite wird es sonst zu eng für drei Funken */
+@media (max-width: 1000px) { body[data-world="2"] .level { column-gap: 6px; padding-inline: 10px; } body[data-world="2"] .level .crumbs { gap: 2px; } body[data-world="2"] .level .crumbs svg { width: 17px; } body[data-world="2"] .level b { gap: 5px; } }
+
 /* Vom Home-Bildschirm gestartet: iOS meldet beim Start mit 100dvh eine zu kleine Höhe und ließe unten einen Streifen frei. 100vh stimmt. */
 @media (display-mode: standalone), (display-mode: fullscreen) {
   html, body { height: 100vh; }
