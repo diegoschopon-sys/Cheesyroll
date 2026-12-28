@@ -115,7 +115,7 @@ h2 { margin: 0 0 4px; font-size: 30px; font-weight: 650; line-height: 1.1; lette
 /* Startbildschirm */
 #menu { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .menu-art { flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; min-height: 250px; }
-#hero { flex: 1; width: min(100%, 420px); min-height: 0; border: 0; background: none; }
+#hero { flex: 1; width: 100%; min-height: 0; border: 0; background: none; }
 .menu-side { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(100%, 360px); }
 
 h1 { display: flex; margin: 14px 0 0; font-size: clamp(46px, 14.6vw, 92px); font-weight: 750; line-height: 1; letter-spacing: -.035em; color: #fff; text-shadow: 0 2px 22px rgba(8, 20, 44, .42); }
@@ -386,7 +386,10 @@ summary { min-height: 44px; padding: 10px; color: var(--amber); font-weight: 500
 }
 
 /* Weltauswahl im Startbildschirm */
-#worlds { position: relative; display: flex; gap: 4px; margin-top: 8px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; background: rgba(13, 24, 42, .55); }
+body.leaving #menu { opacity: 0; transition: opacity .2s .28s; }
+body.leaving #stage::after { content: ""; position: absolute; inset: 0; background: var(--night); animation: dim .22s .26s both; }
+@keyframes dim { from { opacity: 0; } }
+#worlds { position: relative; display: flex; gap: 4px; margin-top: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; background: rgba(13, 24, 42, .55); }
 #worlds button { position: relative; min-width: 132px; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 12px; background: none; color: var(--soft); font: 500 12px/1.2 var(--font); }
 #worlds button span { display: block; color: #fff; font-size: 15px; white-space: nowrap; }
 #worlds button[aria-pressed="true"] { background: var(--amber); color: #3b2905; }
