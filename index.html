@@ -22,9 +22,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cheesyroll">
 <meta name="theme-color" content="#10233f">
-<link rel="stylesheet" href="style.css?v=c92776742e">
-<script src="heim.js?v=c92776742e" defer></script>
-<script src="cheesyroll.js?v=c92776742e" defer></script>
+<link rel="stylesheet" href="style.css?v=7a45e55df5">
+<script src="heim.js?v=7a45e55df5" defer></script>
+<script src="cheesyroll.js?v=7a45e55df5" defer></script>
 </head>
 <body data-screen="menu">
 
@@ -32,25 +32,9 @@
   <canvas id="game" aria-label="Spielfeld"></canvas>
 
   <div id="loading"><p>Cheesyroll lädt …</p></div>
-  <script>
-    /* Weltwechsel: Die alte Seite hinterlässt ein Bild ihrer letzten Ansicht (game.js, changeWorld). Es steht hier ab dem
-       ersten Moment, damit man vom Neuladen nichts sieht. main.js blendet es weg, sobald die neue Welt läuft. */
-    function worldVeil(q) {
-      let el = document.getElementById('loading');
-      if (!el) { el = document.createElement('div'); el.id = 'loading'; document.getElementById('stage').append(el); }
-      el.className = 'veil';
-      el.innerHTML = '<p><small></small><b></b><i></i><i></i><i></i></p>';
-      el.querySelector('small').textContent = q.label;
-      el.querySelector('b').textContent = q.name;
-      if (q.image) el.style.backgroundImage = `url(${q.image})`;
-      return el;
-    }
-    try {
-      const q = JSON.parse(sessionStorage.getItem('cheesyroll3d.wechsel'));
-      sessionStorage.removeItem('cheesyroll3d.wechsel');
-      if (q && Date.now() - q.at < 30000) { worldVeil(q); document.body.dataset.time = q.time; document.body.classList.add('arriving'); }
-    } catch (err) { /* ohne Speicher bleibt die einfache Ladeanzeige */ }
-  </script>
+
+  <!-- Vorhang zwischen Menü und Level, siehe travel() in game.js -->
+  <div id="curtain" hidden><img id="curtain-ball" alt=""><p id="curtain-note"></p><p id="curtain-title"></p></div>
 
   <div id="danger"></div>
 
