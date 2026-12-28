@@ -22,16 +22,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cheesyroll">
 <meta name="theme-color" content="#10233f">
-<link rel="stylesheet" href="style.css?v=5f7cf809f2">
-<script src="heim.js?v=5f7cf809f2" defer></script>
-<script src="cheesyroll.js?v=5f7cf809f2" defer></script>
+<link rel="stylesheet" href="style.css?v=f592468ae5">
+<script src="heim.js?v=f592468ae5" defer></script>
+<script src="cheesyroll.js?v=f592468ae5" defer></script>
 </head>
 <body data-screen="menu">
 
 <main id="stage">
   <canvas id="game" aria-label="Spielfeld"></canvas>
 
-  <p id="loading">Käse wird gerollt …</p>
+  <p id="loading">Cheesyroll lädt …</p>
 
   <div id="danger"></div>
 
@@ -61,8 +61,8 @@
   <section class="screen" id="menu">
     <div class="menu-art">
       <h1 aria-label="Cheesyroll"><i>C</i><i>h</i><i>e</i><i>e</i><i>s</i><i>y</i><i>r</i><i class="o">o</i><i>l</i><i>l</i></h1>
-      <p class="tag">Welt 1: Goldener Himmel</p>
-      <button id="hero" type="button" aria-label="Maus hüpfen lassen"></button>
+      <div id="worlds" role="group" aria-label="Welt wählen"></div>
+      <button id="hero" type="button" aria-label="Hüpfen lassen"></button>
     </div>
     <div class="menu-side">
       <button class="btn main" id="btn-play" type="button">Spielen</button>
@@ -72,9 +72,9 @@
         <button class="icon" data-full type="button" aria-label="Vollbild" hidden><svg viewBox="0 0 24 24"><path d="M3 9V3h6v2.6H5.6V9zM15 3h6v6h-2.6V5.6H15zM3 15h2.6v3.4H9V21H3zM18.4 15H21v6h-6v-2.6h3.4z"/></svg></button>
       </div>
       <div class="card">
-        <p class="card-top"><span id="skin-name"></span><span>Bonus-Stücke <b id="menu-crumbs"></b></span></p>
+        <p class="card-top"><span id="skin-name"></span><span><span id="loot-name"></span> <b id="menu-crumbs"></b></span></p>
         <div id="skins"></div>
-        <div class="links"><button class="link" data-bonus type="button">Neues Design</button><button class="link" id="btn-vault" type="button"></button></div>
+        <div class="links" id="vault-links"><button class="link" data-bonus type="button">Neues Design</button><button class="link" id="btn-vault" type="button"></button></div>
       </div>
       <div class="ad-home">
         <!-- Platzhalter für Werbung. Es gibt ihn nur einmal: game.js verschiebt ihn
@@ -88,9 +88,9 @@
   <section class="screen" id="levels" hidden>
     <div class="levels-head">
       <button class="icon" id="btn-levels-back" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 3 6 12l9 9 2.5-2.5L11 12l6.5-6.5z"/></svg></button>
-      <h2>Goldener Himmel</h2>
+      <h2 id="levels-title"></h2>
       <span class="wheel" id="levels-cheese" role="img"></span>
-      <p class="levels-sum"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M3 24 29 4q7 5 7 13v11L4 31z"/></svg><span id="levels-crumbs"></span></p>
+      <p class="levels-sum"><span id="levels-loot"></span><span id="levels-crumbs"></span></p>
     </div>
     <div id="level-grid"></div>
   </section>
@@ -105,6 +105,16 @@
     <div id="vault-list"></div>
     <h3 class="vault-sub">Wo liegen die Federn?</h3>
     <ul id="vault-clues"></ul>
+  </section>
+
+  <!-- Geschichte vor dem Level -->
+  <section class="screen shade" id="story" hidden>
+    <div class="panel tale">
+      <p id="story-place"></p>
+      <h2 id="story-title"></h2>
+      <p id="story-text"></p>
+      <button class="btn main" id="btn-story" type="button">Los geht’s</button>
+    </div>
   </section>
 
   <!-- Pause -->
@@ -157,15 +167,16 @@
     </div>
   </section>
 
-  <!-- Ausblick nach Level 20 -->
+  <!-- Hinter dem letzten Level einer Welt -->
   <section class="screen shade" id="teaser" hidden>
     <div class="panel">
-      <h2>Welt 2 kommt bald</h2>
-      <p>Du hast alle 20 Level im Goldenen Himmel geschafft. Die nächste Welt ist in Arbeit.</p>
-      <p class="teaser-sum"><b id="teaser-crumbs"></b> Bonus-Stücke</p>
+      <h2 id="teaser-title"></h2>
+      <p id="teaser-text"></p>
+      <p class="teaser-sum"><b id="teaser-crumbs"></b> <span id="teaser-loot"></span></p>
       <p id="teaser-note"></p>
       <div class="choices">
-      <button class="btn main" id="btn-teaser-levels" type="button">Zur Level-Auswahl</button>
+      <button class="btn main" id="btn-teaser-world" type="button"></button>
+      <button class="btn" id="btn-teaser-levels" type="button">Level-Auswahl</button>
       <button class="btn" id="btn-teaser-menu" type="button">Startbildschirm</button>
       </div>
     </div>

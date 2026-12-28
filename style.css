@@ -16,6 +16,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[data-world="2"] .level .name { font-size: 14.5px; }
 [hidden] { display: none !important; }
 
 html { height: 100%; overflow: hidden; background: var(--night); }
@@ -178,6 +179,11 @@ h1 .o::before {
 .gold { --from: #4d8fcb; --to: #ffc45e; }
 .abend { --from: #35557c; --to: #ff9a3a; }
 .daemmerung { --from: #0a1434; --to: #e2814a; }
+.stollen { --from: #2fc4e8; --to: #ffb455; }
+.grotte { --from: #37e6b8; --to: #b96bff; }
+.frost { --from: #ffffff; --to: #58b8f4; }
+.tiefe { --from: #8a5bff; --to: #ff5fd0; }
+.glut { --from: #ffcf4a; --to: #ff4a1a; }
 .level-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .level { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-items: center; gap: 4px 10px; min-height: 84px; padding: 10px 12px; border-radius: 14px; text-align: left; transition: transform .12s, background-color .12s; }
 .level b { font-size: 24px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -344,7 +350,7 @@ summary { min-height: 44px; padding: 10px; color: var(--amber); font-weight: 500
 #tuning output { font-variant-numeric: tabular-nums; }
 .small { font-size: 14px; }
 
-@media (min-width: 620px) { .level-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 620px) { .level-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } [data-world="2"] .level-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* Breite Bildschirme: Bild links, Knöpfe rechts */
 @media (min-width: 700px) and (orientation: landscape) {
@@ -378,6 +384,25 @@ summary { min-height: 44px; padding: 10px; color: var(--amber); font-weight: 500
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+/* Weltauswahl im Startbildschirm */
+#worlds { position: relative; display: flex; gap: 4px; margin-top: 8px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; background: rgba(13, 24, 42, .55); }
+#worlds button { position: relative; min-width: 132px; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 12px; background: none; color: var(--soft); font: 500 12px/1.2 var(--font); }
+#worlds button span { display: block; color: #fff; font-size: 15px; white-space: nowrap; }
+#worlds button[aria-pressed="true"] { background: var(--amber); color: #3b2905; }
+#worlds button[aria-pressed="true"] span { color: #1c1305; font-weight: 600; }
+#worlds em { position: absolute; top: -8px; right: 2px; padding: 2px 7px; border-radius: 9px; background: #d8452f; color: #fff; font-size: 12px; font-style: normal; font-weight: 600; }
+button.soon { width: 100%; font: 500 16px var(--font); color: var(--text); }
+#levels-loot { display: contents; }
+
+/* Kristallmine: Geschichte vor dem Level */
+.panel.tale { max-width: 30rem; text-align: left; }
+.panel.tale p { margin: 0; line-height: 1.5; }
+.panel.tale #story-place { opacity: .7; font-size: .85rem; }
+.panel.tale h2 { margin: .2rem 0 .6rem; }
+.panel.tale .btn { margin-top: 1.1rem; }
+[data-world="2"] .level .name { font-size: 14.5px; }
+[hidden] { display: none !important; }
 
 /* Vom Home-Bildschirm gestartet: iOS meldet beim Start mit 100dvh eine zu kleine Höhe und ließe unten einen Streifen frei. 100vh stimmt. */
 @media (display-mode: standalone), (display-mode: fullscreen) {
